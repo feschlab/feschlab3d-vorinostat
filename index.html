@@ -37,7 +37,7 @@
 </head>
 <body>
 <header><a class="accueil" href="https://feschlab3d.com/" title="Retour à l’accueil de FeschLab3D" aria-label="Retour à l’accueil de FeschLab3D"><span class="fleche" aria-hidden="true">←</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 1.6l5.2 1.9v4.2c0 3.3-2.2 5.8-5.2 6.8-3-1-5.2-3.5-5.2-6.8V3.5z"/><path d="M8 5.1l2 1.15v2.3L8 9.7l-2-1.15v-2.3z"/></svg></a><h1>vorinostat</h1><span class="appli">FeschLab3D</span></header>
-<model-viewer id="mv" src="model.glb" alt="vorinostat"
+<model-viewer camera-orbit="-178.1deg 30.9deg 105%" id="mv" src="model.glb" alt="vorinostat"
   camera-controls interaction-prompt="none"
   auto-rotate auto-rotate-delay="0" rotation-per-second="26deg"
   shadow-intensity="0.35" shadow-softness="1"
@@ -63,7 +63,7 @@
     }
   });
   document.getElementById('reset').addEventListener('click', () => {
-    mv.cameraOrbit = 'auto auto auto'; mv.fieldOfView = 'auto';
+    mv.cameraOrbit = mv.getAttribute('camera-orbit') || 'auto auto auto'; mv.fieldOfView = 'auto';
     if (mv.jumpCameraToGoal) mv.jumpCameraToGoal();
   });
 </script>
